@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luana's Life OS</title>
+<meta name="theme-color" content="#EBD5E0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D4C749' d='M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --pink:#EBD5E0; --pink2:#F5E6EE; --cream:#EFECE6;
+    --char:#222120; --char2:#2E2D2B;
+    --star:#D4C749; --sage:#B7C4B1; --ink:#1a1a1a; --wine:#7a1e3c;
+    --line:rgba(26,26,26,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    background-color:var(--pink);
+    background-image:radial-gradient(rgba(26,26,26,.07) 1px, transparent 1.2px);
+    background-size:14px 14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Playfair Display',Georgia,serif}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400}
+  .label{font:600 10px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+  .muted{opacity:.62}
+
+  /* ===== barra de revista ===== */
+  .mag-bar{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;font:600 10px 'Plus Jakarta Sans';letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .mag-bar.foot{border-bottom:0;border-top:1px solid rgba(239,236,230,.2)}
+
+  /* ===== papéis ===== */
+  .paper{position:relative;background:var(--cream);border:1px solid var(--line);box-shadow:4px 6px 0 rgba(26,26,26,.08);border-radius:4px}
+  .paper-pink{background:var(--pink2)}
+  .tape::before,.tape-r::after{
+    content:'';position:absolute;z-index:3;width:92px;height:26px;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.38) 0 6px,transparent 6px 12px),
+      repeating-linear-gradient(90deg,rgba(183,196,177,.9) 0 6px,rgba(183,196,177,.6) 6px 12px);
+    box-shadow:0 1px 0 rgba(0,0,0,.08);
+  }
+  .tape::before{top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+  .tape-r::after{top:-6px;right:-26px;transform:rotate(38deg);
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 6px,transparent 6px 12px),
+      repeating-linear-gradient(90deg,rgba(212,199,73,.8) 0 6px,rgba(212,199,73,.55) 6px 12px);}
+  .tape-l::before{left:14%;transform:rotate(-8deg)}
+
+  .star{width:28px;height:28px;fill:var(--star);position:absolute;pointer-events:none}
+  .halftone{background-image:radial-gradient(rgba(26,26,26,.82) 1.2px,transparent 1.7px);background-size:5px 5px}
+  .torn{clip-path:polygon(0 4%,4% 0,9% 3%,15% 0,22% 2%,30% 0,38% 3%,46% 0,55% 2%,63% 0,72% 3%,80% 0,88% 2%,95% 0,100% 3%,100% 96%,96% 100%,90% 97%,82% 100%,74% 98%,66% 100%,58% 97%,50% 100%,42% 98%,34% 100%,26% 97%,18% 100%,10% 98%,4% 100%,0 96%)}
+  .bead{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e9e6e1;border:1px solid rgba(26,26,26,.35);font:700 11px 'Plus Jakarta Sans';box-shadow:inset -2px -2px 0 rgba(0,0,0,.08)}
+  .bead:nth-child(odd){transform:rotate(-8deg) translateY(2px)}
+  .bead:nth-child(even){transform:rotate(7deg) translateY(-2px)}
+
+  /* ===== hero ===== */
+  .hero-title{font-family:'Playfair Display',serif;font-weight:500;color:var(--wine);line-height:.95;letter-spacing:-.02em;font-size:clamp(3rem,9.5vw,7.2rem)}
+  .hero-title .cap{font-family:'Pinyon Script',cursive;font-size:1.75em;line-height:0;letter-spacing:0;margin-right:-.04em}
+  .pill{background:#fff;border-radius:999px;padding:10px 20px;box-shadow:0 2px 0 rgba(26,26,26,.07),0 8px 18px -10px rgba(26,26,26,.25);display:inline-flex;flex-direction:column;min-width:128px}
+  .pill .l{font:600 9px 'Plus Jakarta Sans';letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+  .pill .v{font:600 22px 'Playfair Display';line-height:1.15}
+  .sticker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 14px;font:700 11px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;box-shadow:3px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .sticker:hover{transform:translate(-1px,-2px) rotate(-1deg);box-shadow:5px 7px 0 var(--ink)}
+  .sticker:nth-child(2){transform:rotate(1.5deg);background:var(--sage)}
+  .sticker:nth-child(3){transform:rotate(-1deg);background:var(--star)}
+  .sticker:nth-child(4){transform:rotate(1deg);background:var(--cream)}
+  .phone{position:relative;background:#fff;border:7px solid var(--ink);border-radius:34px;padding:26px 16px 16px;box-shadow:6px 10px 0 rgba(26,26,26,.12)}
+  .phone::before{content:'';position:absolute;top:8px;left:50%;width:70px;height:10px;border-radius:99px;background:var(--ink);transform:translateX(-50%)}
+
+  /* ===== seções ===== */
+  .sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:28px}
+  .sec-num{font:italic 500 clamp(4rem,10vw,7rem)/.8 'Playfair Display',serif;letter-spacing:-.04em}
+  .sec-title{font:500 clamp(1.8rem,4vw,2.8rem)/1.05 'Playfair Display',serif}
+  .sec-title em{font-style:italic}
+  .dark{background:var(--char);color:var(--cream)}
+  .dark .paper{background:var(--char2);border-color:rgba(239,236,230,.18);box-shadow:4px 6px 0 rgba(0,0,0,.3);color:var(--cream)}
+
+  /* ===== campos ===== */
+  .field{width:100%;background:#fff;border:1px solid rgba(26,26,26,.25);border-radius:10px;padding:10px 12px;font:500 14px 'Plus Jakarta Sans';color:var(--ink);min-height:42px}
+  .field:focus{outline:2px solid var(--wine);outline-offset:1px}
+  .dark .field{background:rgba(239,236,230,.08);border-color:rgba(239,236,230,.3);color:var(--cream)}
+  .dark .field option{color:var(--ink)}
+  .dark .field::placeholder{color:rgba(239,236,230,.45)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:700 11px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase;box-shadow:3px 3px 0 rgba(26,26,26,.2);cursor:pointer;transition:transform .12s,box-shadow .12s;min-height:42px}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 rgba(26,26,26,.25)}
+  .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(26,26,26,.25)}
+  .btn-ghost{background:#fff;color:var(--ink)}
+  .btn-star{background:var(--star);color:var(--ink)}
+  .btn-sm{padding:7px 12px;min-height:32px;font-size:10px}
+  .dark .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .dark .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(239,236,230,.5)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(26,26,26,.06);padding:5px;border-radius:999px}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label{text-align:center;padding:10px 8px;border-radius:999px;font:700 11px 'Plus Jakarta Sans';letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .seg input:checked + label{background:var(--ink);color:var(--cream)}
+  .seg input:focus-visible + label{outline:2px solid var(--wine)}
+  .chip{padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;font:700 10px 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .chip.on{background:var(--ink);color:var(--cream)}
+  .dark .chip{border-color:rgba(239,236,230,.5);color:var(--cream)}
+  .dark .chip.on{background:var(--cream);color:var(--ink)}
+
+  /* ===== finanças ===== */
+  .fin-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted rgba(26,26,26,.25);font-size:13px}
+  .fin-row b{font-weight:600;font-variant-numeric:tabular-nums}
+  .fin-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;font:600 20px 'Playfair Display'}
+  .cellref{font:600 9px 'Plus Jakarta Sans';letter-spacing:.14em;opacity:.5}
+  .log-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dotted rgba(26,26,26,.25)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:99px;font:600 9px 'Plus Jakarta Sans';letter-spacing:.1em;text-transform:uppercase;background:rgba(26,26,26,.08)}
+  .badge.sent{background:var(--sage)}
+  .badge.queued{background:var(--star)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#999;margin-right:6px}
+  .dot.on{background:#4f9b5c}
+  .neg{color:var(--wine)}
+  .pos{color:#3f7a4b}
+
+  /* ===== vision board ===== */
+  .vcard{position:relative;break-inside:avoid;margin:0 0 26px;background:var(--char2);border:1px solid rgba(239,236,230,.2);box-shadow:4px 6px 0 rgba(0,0,0,.35);transform:rotate(var(--rot,0deg))}
+  .vcard::before{content:'';position:absolute;z-index:3;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(3deg);background:repeating-linear-gradient(90deg,rgba(235,213,224,.85) 0 6px,rgba(235,213,224,.6) 6px 12px)}
+  .vimg{position:relative;height:150px;overflow:hidden;display:flex;align-items:flex-end;padding:12px;background:var(--bg,var(--pink))}
+  .vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vimg .ph{position:relative;color:var(--ink);font:400 2.2rem/1 'Pinyon Script',cursive}
+  .bar{height:10px;border-radius:99px;background:rgba(239,236,230,.16);overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--star);border-radius:99px;transition:width .5s}
+
+  /* ===== cronograma capilar ===== */
+  .stage{padding:14px 10px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;text-align:left;cursor:pointer;transition:transform .12s;min-height:74px}
+  .stage:hover{transform:translateY(-2px)}
+  .stage.on{background:var(--sage);box-shadow:3px 4px 0 var(--ink)}
+  .stage .n{font:600 16px 'Playfair Display'}
+  .stage .d{font:500 10px 'Plus Jakarta Sans';opacity:.65;margin-top:2px}
+  .check{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dotted rgba(26,26,26,.25);font-size:14px}
+  .check input,.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--wine);flex:none}
+  .check.done span,.task.done .t{text-decoration:line-through;opacity:.5}
+  .x{background:none;border:0;cursor:pointer;opacity:.45;font-size:18px;line-height:1;padding:4px 8px}
+  .x:hover{opacity:1}
+  .task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(239,236,230,.14)}
+  .tag{font:700 9px 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:var(--ink)}
+  .meal{padding:16px;border:1px solid var(--line);background:#fff;border-radius:4px;box-shadow:3px 4px 0 rgba(26,26,26,.07)}
+
+  dialog{border:1px solid var(--line);border-radius:6px;background:var(--cream);color:var(--ink);padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:6px 8px 0 rgba(26,26,26,.2)}
+  dialog::backdrop{background:rgba(34,33,32,.6)}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:999px;font:600 12px 'Plus Jakarta Sans';z-index:50;transition:.25s;max-width:92vw;text-align:center;pointer-events:none}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- símbolo da estrela de 4 pontas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"/></symbol>
+</svg>
+
+<div class="mag-bar"><span>@LUANAGARCIA • PERSONAL EDITION</span><span>LIFE OS • 2027 EDITION</span></div>
+
+<!-- ================= HERO ================= -->
+<header class="relative overflow-hidden">
+  <svg class="star" style="top:26px;left:3%;width:30px;height:30px"><use href="#star"/></svg>
+  <svg class="star" style="top:70px;left:7%;width:18px;height:18px;transform:rotate(15deg)"><use href="#star"/></svg>
+  <svg class="star" style="top:120px;left:1.5%;width:22px;height:22px"><use href="#star"/></svg>
+  <svg class="star" style="bottom:40px;right:4%;width:26px;height:26px"><use href="#star"/></svg>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 grid lg:grid-cols-[1.35fr_1fr] gap-10 items-center">
+    <div>
+      <p class="label mb-4">Capa da edição • <span id="hero-date"></span></p>
+      <h1 class="hero-title"><span class="cap">L</span>uana's<br><span class="cap">D</span>aily Hub.</h1>
+
+      <div class="flex flex-wrap gap-3 mt-8" aria-label="Métricas do mês">
+        <div class="pill"><span class="l">Saldo do mês</span><span class="v" id="m-saldo">R$ 0,00</span></div>
+        <div class="pill" style="margin-top:14px"><span class="l">Entradas</span><span class="v" id="m-in">R$ 0,00</span></div>
+        <div class="pill"><span class="l">Saídas</span><span class="v" id="m-out">R$ 0,00</span></div>
+        <div class="pill" style="margin-top:14px"><span class="l">Metas 2027</span><span class="v" id="m-meta">—</span></div>
+      </div>
+
+      <nav class="flex flex-wrap gap-4 mt-9" aria-label="Atalhos rápidos">
+        <a class="sticker" href="#" id="go-sheet">Planilha Oficial</a>
+        <a class="sticker" href="https://sig.ufabc.edu.br/sigaa/" target="_blank" rel="noopener">UFABC SIGAA</a>
+        <a class="sticker" href="https://www.cptm.sp.gov.br/" target="_blank" rel="noopener">Linha 10-Turquesa CPTM</a>
+        <a class="sticker" href="#vision">Vision Board 2027</a>
+      </nav>
+    </div>
+
+    <!-- colagem + widget do dia -->
+    <div class="relative mx-auto w-full max-w-sm pt-6">
+      <div class="absolute -top-2 -left-4 flex z-10" aria-hidden="true">
+        <span class="bead">L</span><span class="bead">I</span><span class="bead">F</span><span class="bead">E</span><span class="bead" style="background:var(--sage)">O</span><span class="bead" style="background:var(--star)">S</span>
+      </div>
+      <svg class="absolute -left-10 bottom-10 z-10" width="120" height="60" viewBox="0 0 120 60" aria-hidden="true" style="transform:rotate(-12deg);filter:drop-shadow(3px 4px 0 rgba(26,26,26,.18))">
+        <path d="M2 30 L118 4 L84 54 L62 38 L44 52 L46 34 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M118 4 L46 34" stroke="#1a1a1a" stroke-width="1.2"/>
+      </svg>
+      <div class="phone tape-r">
+        <p class="label text-center mb-3">Resumo do dia</p>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between gap-3 border-b border-dotted border-black/25 pb-2">
+            <span class="label muted pt-1">Combustível RP ↔ UFABC</span>
+            <b class="serif text-lg" id="w-fuel">—</b>
+          </div>
+          <div class="border-b border-dotted border-black/25 pb-2">
+            <span class="label muted">Pets</span>
+            <div class="flex justify-between mt-1"><span>Totoro</span><b id="w-totoro">—</b></div>
+            <div class="flex justify-between"><span>York</span><b id="w-york">—</b></div>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-dotted border-black/25 pb-2">
+            <span class="label muted pt-1">Cronograma capilar</span>
+            <b class="serif text-lg" id="w-hair">—</b>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="label muted">Planilha</span>
+            <span class="text-xs font-semibold"><span class="dot" id="w-dot"></span><span id="w-sheet">Modo local</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= 01 FINANÇAS ================= -->
+<section id="financas" class="py-16" style="background:var(--pink2)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="sec-head">
+      <span class="sec-num">01.</span>
+      <div><p class="label mb-2">Controle financeiro</p><h2 class="sec-title">Meu orçamento <em>conectado</em></h2></div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 mb-8">
+      <button class="btn" id="btn-conectar" type="button">⚙ Conectar Planilha</button>
+      <button class="btn btn-ghost" id="btn-pull" type="button">↓ Puxar da planilha</button>
+      <button class="btn btn-ghost" id="btn-reset" type="button">Reiniciar valores locais</button>
+      <span class="text-xs font-semibold"><span class="dot" id="f-dot"></span><span id="f-status">Modo local (sem planilha)</span></span>
+    </div>
+
+    <div class="grid lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.4fr)] gap-10">
+      <!-- Lançamento Express -->
+      <div>
+        <form id="lanc" class="paper tape p-6" autocomplete="off">
+          <p class="label mb-1">Lançamento Express</p>
+          <h3 class="serif text-2xl mb-5">Gastei <em>ou</em> ganhei?</h3>
+
+          <div class="seg mb-4" role="radiogroup" aria-label="Tipo de lançamento">
+            <div><input type="radio" name="tipo" id="t-out" value="out" checked><label for="t-out">Saída (− Gastei)</label></div>
+            <div><input type="radio" name="tipo" id="t-in" value="in"><label for="t-in">Entrada (+ Ganhei)</label></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div>
+              <label class="label block mb-1" for="f-valor">Valor (R$)</label>
+              <input class="field" id="f-valor" inputmode="decimal" placeholder="0,00" required>
+            </div>
+            <div>
+              <label class="label block mb-1" for="f-data">Data</label>
+              <input class="field" id="f-data" type="date" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="label block mb-1" for="f-desc">Descrição</label>
+            <input class="field" id="f-desc" maxlength="80" placeholder="Ex.: café na UFABC">
+          </div>
+          <div class="mb-5">
+            <label class="label block mb-1" for="f-cat">Categoria (linha da planilha)</label>
+            <select class="field" id="f-cat"></select>
+          </div>
+          <button class="btn w-full" type="submit">Salvar lançamento</button>
+        </form>
+
+        <div class="paper p-5 mt-8">
+          <p class="label mb-2">Últimos lançamentos</p>
+          <div id="log"></div>
+        </div>
+      </div>
+
+      <!-- Espelho da planilha -->
+      <div class="grid sm:grid-cols-2 gap-6 content-start" id="sheet-mirror"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 VISION BOARD ================= -->
+<section id="vision" class="dark py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="sec-head">
+      <span class="sec-num" style="color:var(--pink)">02.</span>
+      <div><p class="label mb-2" style="color:var(--pink)">Vision Board 2027</p><h2 class="sec-title">Sonhos com <em style="color:var(--pink)">data de chegada</em></h2></div>
+    </div>
+
+    <div class="grid lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.6fr)] gap-10 items-start">
+      <form id="vform" class="paper p-6 tape" autocomplete="off">
+        <p class="label mb-4" style="color:var(--pink)">Novo card no mural</p>
+        <div class="space-y-3">
+          <div><label class="label block mb-1" for="v-title">Título</label><input class="field" id="v-title" required maxlength="60" placeholder="Ex.: Viagem Rio de Janeiro"></div>
+          <div><label class="label block mb-1" for="v-pilar">Pilar</label>
+            <select class="field" id="v-pilar">
+              <option>Viagem</option><option>Casa</option><option>Estudos</option><option>Autocuidado</option><option>Carreira</option><option>Outros</option>
+            </select></div>
+          <div><label class="label block mb-1" for="v-img">URL da imagem (opcional)</label><input class="field" id="v-img" type="url" placeholder="https://..."></div>
+          <div><label class="label block mb-1" for="v-meta">Meta financeira (R$) — opcional</label><input class="field" id="v-meta" inputmode="decimal" placeholder="0,00"></div>
+        </div>
+        <button class="btn w-full mt-5" type="submit">+ Adicionar ao mural</button>
+        <p class="text-xs mt-4" style="opacity:.6">A barra de progresso compara o saldo disponível do mês (módulo 01) com a meta de cada card.</p>
+      </form>
+
+      <div id="vboard" class="columns-1 sm:columns-2 gap-6 pt-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 DESLOCAMENTO ================= -->
+<section id="deslocamento" class="py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="sec-head">
+      <span class="sec-num">03.</span>
+      <div><p class="label mb-2">Ribeirão Pires ↔ Santo André</p><h2 class="sec-title">Deslocamento <em>inteligente</em></h2></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="paper tape p-6">
+        <p class="label mb-1">Calculadora de combustível</p>
+        <h3 class="serif text-2xl mb-4">Hyundai Creta</h3>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" class="chip on" data-km="30">RP ↔ UFABC 30km</button>
+          <button type="button" class="chip" data-km="15">Só Ida 15km</button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div><label class="label block mb-1" for="c-km">Distância (km)</label><input class="field" id="c-km" inputmode="decimal" value="30"></div>
+          <div><label class="label block mb-1" for="c-cons">Consumo (km/L)</label><input class="field" id="c-cons" inputmode="decimal" value="7"></div>
+          <div><label class="label block mb-1" for="c-gas">Gasolina (R$/L)</label><input class="field" id="c-gas" inputmode="decimal" value="6,20"></div>
+        </div>
+        <div class="flex items-baseline justify-between border-t border-dotted border-black/30 pt-4">
+          <div><p class="label muted">Litros</p><p class="serif text-2xl" id="c-litros">0,00 L</p></div>
+          <div class="text-right"><p class="label muted">Custo estimado</p><p class="serif text-4xl" id="c-custo" style="color:var(--wine)">R$ 0,00</p></div>
+        </div>
+        <button class="btn btn-star w-full mt-5" id="c-lancar" type="button">+ Lançar Gasto</button>
+        <p class="text-xs mt-3 muted">Preenche o lançamento em Despesas Fixas › Transporte. O preço da gasolina é editável e fica salvo.</p>
+      </div>
+
+      <div class="paper paper-pink p-6 tape tape-l">
+        <p class="label mb-1">Bilhete Único / Buspay</p>
+        <h3 class="serif text-2xl mb-4">Saldo do <em>transporte</em></h3>
+        <label class="label block mb-1" for="b-saldo">Saldo atual (R$)</label>
+        <input class="field serif" style="font-size:28px;min-height:56px" id="b-saldo" inputmode="decimal" placeholder="0,00">
+        <div class="flex gap-2 mt-4">
+          <input class="field" id="b-delta" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor da recarga ou uso">
+          <button class="btn btn-ghost btn-sm" id="b-menos" type="button">− Usar</button>
+          <button class="btn btn-sm" id="b-mais" type="button">+ Recarga</button>
+        </div>
+        <p class="text-xs mt-4 muted">Saldo salvo apenas neste aparelho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 HUB ACADÊMICO ================= -->
+<section id="academico" class="dark py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="sec-head">
+      <span class="sec-num" style="color:var(--pink)">04.</span>
+      <div><p class="label mb-2" style="color:var(--pink)">UFABC • Projetos criativos</p><h2 class="sec-title">Hub <em style="color:var(--pink)">acadêmico</em></h2></div>
+    </div>
+
+    <div class="paper p-6 tape">
+      <form id="tform" class="grid sm:grid-cols-[1fr_auto_auto_auto] gap-3 mb-5" autocomplete="off">
+        <input class="field" id="t-text" required maxlength="100" placeholder="Nova tarefa..." aria-label="Nova tarefa">
+        <select class="field" id="t-tag" aria-label="Categoria da tarefa">
+          <option value="ufabc">UFABC (BC&amp;T)</option>
+          <option value="sebrae">Sebrae / Supernova</option>
+          <option value="tiktok">TikTok</option>
+        </select>
+        <input class="field" id="t-due" type="date" aria-label="Prazo (opcional)">
+        <button class="btn" type="submit">Adicionar</button>
+      </form>
+      <div class="flex flex-wrap gap-2 mb-3" id="t-filters" role="group" aria-label="Filtro">
+        <button type="button" class="chip on" data-f="all">Todas</button>
+        <button type="button" class="chip" data-f="ufabc">UFABC (BC&amp;T)</button>
+        <button type="button" class="chip" data-f="sebrae">Sebrae / Supernova</button>
+        <button type="button" class="chip" data-f="tiktok">TikTok</button>
+      </div>
+      <div id="tlist"></div>
+      <p class="label mt-4" style="opacity:.6" id="t-count"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 EDÍCULA, PETS & AUTOCUIDADO ================= -->
+<section id="casa" class="py-16" style="background:var(--pink2)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="sec-head">
+      <span class="sec-num">05.</span>
+      <div><p class="label mb-2">Casa • Pets • Cuidados</p><h2 class="sec-title">Edícula, pets &amp; <em>autocuidado</em></h2></div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-10">
+      <!-- checklist -->
+      <div class="paper tape p-6">
+        <p class="label mb-1">Checklist</p>
+        <h3 class="serif text-2xl mb-3">Edícula &amp; pets</h3>
+        <div id="home-list"></div>
+        <form id="hform" class="grid grid-cols-[1fr_auto] gap-2 mt-4" autocomplete="off">
+          <input class="field" id="h-text" required maxlength="80" placeholder="Nova tarefa..." aria-label="Nova tarefa da casa">
+          <select class="field" id="h-group" aria-label="Grupo"><option value="casa">Casa</option><option value="totoro">Totoro</option><option value="york">York</option></select>
+          <button class="btn btn-sm col-span-2" type="submit">+ Adicionar</button>
+        </form>
+        <p class="text-xs mt-3 muted">Tarefas dos pets reiniciam todo dia.</p>
+      </div>
+
+      <!-- cabelo -->
+      <div class="paper tape p-6" style="background:var(--cream)">
+        <p class="label mb-1">Loiro com mechas</p>
+        <h3 class="serif text-2xl mb-4">Cronograma <em>capilar</em></h3>
+        <div class="grid grid-cols-2 gap-3" id="hair"></div>
+        <p class="mt-4 text-sm">Próxima sugerida: <b class="serif text-lg" id="hair-next">—</b></p>
+        <p class="text-xs mt-2 muted">Toque numa etapa para marcar como feita hoje. Cabelo loiro com mechas pede equilíbrio: alterne hidratação e nutrição e reconstrua só quando precisar.</p>
+      </div>
+
+      <!-- cardápio -->
+      <div class="paper tape p-6 paper-pink">
+        <p class="label mb-1">Cardápio do dia</p>
+        <h3 class="serif text-2xl mb-4">Sem ovos, sem peixes</h3>
+        <div class="space-y-3" id="menu"></div>
+        <div class="flex gap-4 mt-4 text-sm" id="supps"></div>
+        <button class="btn w-full mt-4" id="menu-swap" type="button">↻ Trocar Cardápio</button>
+        <p class="text-xs mt-3 muted">Confira rótulos de pães, massas e molhos: podem conter ovo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="max-w-6xl mx-auto px-6 py-12 text-center relative">
+    <svg class="star" style="left:12%;top:22px"><use href="#star"/></svg>
+    <svg class="star" style="right:14%;bottom:34px;width:20px;height:20px"><use href="#star"/></svg>
+    <p class="hero-title" style="color:var(--pink);font-size:clamp(2.2rem,6vw,4rem)"><span class="cap">L</span>ife <span class="cap">O</span>S.</p>
+    <p class="label mt-3" style="opacity:.6">Feito à mão, em colagem, para o meu dia a dia</p>
+  </div>
+  <div class="mag-bar foot"><span>@LUANAGARCIA • PERSONAL EDITION</span><span>LIFE OS • 2027 EDITION</span></div>
+</footer>
+
+<!-- ================= DIÁLOGO: CONECTAR PLANILHA ================= -->
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form" class="p-6">
+    <p class="label mb-1">Integração</p>
+    <h3 class="serif text-2xl mb-4">Conectar planilha</h3>
+    <label class="label block mb-1" for="d-url">URL do Web App (Apps Script)</label>
+    <input class="field" id="d-url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <label class="label block mb-1 mt-4" for="d-sheet">Link da planilha (opcional, para o atalho)</label>
+    <input class="field" id="d-sheet" type="url" placeholder="https://docs.google.com/spreadsheets/d/...">
+    <p class="text-xs mt-3 muted" id="d-msg">Cole a URL gerada em Implantar › Nova implantação › App da Web.</p>
+    <div class="flex flex-wrap gap-2 mt-5">
+      <button class="btn" type="button" id="d-save">Salvar</button>
+      <button class="btn btn-ghost" type="button" id="d-test">Testar</button>
+      <button class="btn btn-ghost" type="button" id="d-clear">Desconectar</button>
+      <button class="btn btn-ghost" type="submit" value="close">Fechar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- utilidades ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem('lifeos:'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('lifeos:'+k,JSON.stringify(v)); }catch(e){} }
+};
+const brl = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
+const num2 = n => (Number(n)||0).toFixed(2).replace('.',',');
+function parseMoney(v){
+  let s=String(v==null?'':v).trim().replace(/[R$\s]/g,'');
+  if(!s) return NaN;
+  if(s.indexOf(',')>-1) s=s.replace(/\./g,'').replace(',','.');
+  const n=parseFloat(s);
+  return isNaN(n)?NaN:n;
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function fmtDate(iso){ if(!iso) return ''; const p=iso.split('-'); return p.length===3? p[2]+'/'+p[1] : iso; }
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function norm(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' '); }
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+let toastTimer;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3200); }
+function hash(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Math.abs(h); }
+
+/* ---------- mapeamento da planilha (aba "Orçamento") ---------- */
+const SECTIONS = {
+  entradas:  { title:'ENTRADAS',          cols:'A/B', rows:'5–13',  total:'B14', type:'in',
+               items:['Salário','Renda Extra','Saldo mês anterior','Juros dos empréstimos','Outros'],
+               pick:['Salário','Renda Extra','Juros dos empréstimos','Outros'] },
+  fixas:     { title:'DESPESAS FIXAS',    cols:'D/E', rows:'5–13',  total:'E14', type:'out',
+               items:['Aluguel','Internet','Água','Luz','Telefone','Transporte','Alimentação','Assinaturas','Outros'],
+               pick:['Aluguel','Internet','Água','Luz','Telefone','Transporte','Alimentação','Assinaturas','Outros'] },
+  variaveis: { title:'DESPESAS VARIÁVEIS',cols:'A/B', rows:'18–25', total:'B26', type:'out',
+               items:['Lazer','Autocuidado / Cabelo','Pets'],
+               pick:['Lazer','Autocuidado / Cabelo','Pets'] },
+  cartao:    { title:'CARTÃO DE CRÉDITO', cols:'D/E', rows:'18–25', total:'E26', type:'out',
+               items:['Mercado','Outros Cartão'],
+               pick:['Mercado','Outros Cartão'] }
+};
+const INITIAL = {
+  entradas:{ 'Salário':681.73, 'Renda Extra':43.01, 'Saldo mês anterior':677.16 },
+  fixas:{ 'Outros':100.00 },
+  variaveis:{}, cartao:{}
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ---------- estado financeiro ---------- */
+let fin = store.get('fin', null);
+if(!fin || !fin.base || !Array.isArray(fin.log)){ fin = { base: clone(INITIAL), log: [] }; }
+function saveFin(){ store.set('fin', fin); }
+
+function cellValue(sec,cat){
+  let v = (fin.base[sec] && fin.base[sec][cat]) || 0;
+  fin.log.forEach(e=>{ if(e.section===sec && e.cat===cat) v += e.amount; });
+  return Math.round(v*100)/100;
+}
+function secTotal(sec){ return Math.round(SECTIONS[sec].items.reduce((a,c)=>a+cellValue(sec,c),0)*100)/100; }
+function totals(){
+  const inn = secTotal('entradas');
+  const out = secTotal('fixas')+secTotal('variaveis')+secTotal('cartao');
+  return { inn, out, saldo: Math.round((inn-out)*100)/100 };
+}
+
+/* ---------- integração Apps Script ---------- */
+const sheetUrl = () => store.get('sheetUrl','');
+let queue = store.get('queue', []);
+function saveQueue(){ store.set('queue', queue); }
+
+async function sendPayload(payload){
+  const url = sheetUrl();
+  if(!url) return 'local';
+  try{
+    await fetch(url,{ method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
+    return 'sent';
+  }catch(e){
+    queue.push(payload); saveQueue();
+    return 'queued';
+  }
+}
+async function flushQueue(){
+  if(!sheetUrl() || !queue.length) return;
+  const pending = queue.slice(); queue = []; saveQueue();
+  for(const p of pending){
+    const r = await sendPayload(p);
+    if(r==='sent'){
+      const id = String(p.id||'').replace(':del','');
+      const e = fin.log.find(x=>x.id===id); if(e) e.sync='sent';
+    }
+  }
+  saveFin(); renderFinance();
+}
+function payloadOf(e, sign){
+  return { action:'add', id: e.id + (sign<0?':del':''), type:e.type, section:e.section, category:e.cat,
+           amount: sign*e.amount, date:e.date, description:e.desc||'' };
+}
+
+/* ---------- renderização: finanças ---------- */
+function renderMetrics(){
+  const t = totals();
+  $('#m-saldo').textContent = brl(t.saldo);
+  $('#m-saldo').style.color = t.saldo<0 ? 'var(--wine)' : '';
+  $('#m-in').textContent = brl(t.inn);
+  $('#m-out').textContent = brl(t.out);
+  const goals = vision.reduce((a,v)=>a+(v.goal||0),0);
+  $('#m-meta').textContent = goals>0 ? clamp(Math.round(t.saldo/goals*100),0,100)+'%' : '—';
+}
+function renderMirror(){
+  $('#sheet-mirror').innerHTML = Object.keys(SECTIONS).map(k=>{
+    const S = SECTIONS[k];
+    const rows = S.items.map(c=>{
+      const v = cellValue(k,c);
+      return '<div class="fin-row"><span>'+esc(c)+'</span><b style="'+(v?'':'opacity:.35')+'">'+brl(v)+'</b></div>';
+    }).join('');
+    return '<div class="paper p-5 '+(k==='entradas'?'tape':'')+'">'
+      + '<p class="label">'+S.title+'</p>'
+      + '<p class="cellref mb-2">COL. '+S.cols+' • LINHAS '+S.rows+'</p>'
+      + rows
+      + '<div class="fin-total"><span class="cellref">TOTAL • '+S.total+'</span><span class="'+(S.type==='out'?'neg':'pos')+'">'+brl(secTotal(k))+'</span></div>'
+      + '</div>';
+  }).join('');
+}
+function renderLog(){
+  const el = $('#log');
+  if(!fin.log.length){ el.innerHTML='<p class="text-sm muted py-2">Nenhum lançamento feito pelo site ainda.</p>'; return; }
+  el.innerHTML = fin.log.slice().reverse().slice(0,8).map(e=>{
+    const sign = e.type==='in' ? '+' : '−';
+    return '<div class="log-item"><div class="min-w-0"><p class="text-sm font-semibold truncate">'+esc(e.desc||e.cat)+'</p>'
+      + '<p class="text-xs muted">'+fmtDate(e.date)+' • '+esc(e.cat)+' <span class="badge '+e.sync+'">'+(e.sync==='sent'?'enviado':e.sync==='queued'?'na fila':'só aqui')+'</span></p></div>'
+      + '<div class="flex items-center"><b class="'+(e.type==='in'?'pos':'neg')+'">'+sign+' '+brl(e.amount)+'</b>'
+      + '<button class="x" type="button" data-del="'+e.id+'" aria-label="Excluir lançamento">×</button></div></div>';
+  }).join('');
+}
+function renderStatus(){
+  const on = !!sheetUrl();
+  $('#f-dot').classList.toggle('on',on); $('#w-dot').classList.toggle('on',on);
+  $('#f-status').textContent = on ? 'Planilha conectada' + (queue.length?' • '+queue.length+' na fila':'') : 'Modo local (sem planilha)';
+  $('#w-sheet').textContent = on ? 'Conectada' : 'Modo local';
+}
+function fillCategorySelect(type, selected){
+  const sel = $('#f-cat');
+  const keys = type==='in' ? ['entradas'] : ['fixas','variaveis','cartao'];
+  sel.innerHTML = keys.map(k=>'<optgroup label="'+SECTIONS[k].title+'">'
+    + SECTIONS[k].pick.map(c=>'<option value="'+k+'|'+esc(c)+'">'+esc(c)+'</option>').join('') + '</optgroup>').join('');
+  if(selected){ sel.value = selected; }
+}
+function currentType(){ return $('input[name=tipo]:checked').value; }
+function renderFinance(){ renderMetrics(); renderMirror(); renderLog(); renderStatus(); renderVision(); renderHero(); }
+
+/* ---------- lançamento ---------- */
+$$('input[name=tipo]').forEach(r=>r.addEventListener('change',()=>fillCategorySelect(currentType())));
+$('#lanc').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  const amount = parseMoney($('#f-valor').value);
+  if(!(amount>0)){ toast('Informe um valor maior que zero.'); $('#f-valor').focus(); return; }
+  const parts = $('#f-cat').value.split('|');
+  const entry = { id:uid(), type:currentType(), section:parts[0], cat:parts[1], amount:Math.round(amount*100)/100,
+                  date:$('#f-data').value||todayISO(), desc:$('#f-desc').value.trim(), sync:'local' };
+  fin.log.push(entry); saveFin(); renderFinance();
+  $('#f-valor').value=''; $('#f-desc').value='';
+  toast((entry.type==='in'?'Entrada':'Saída')+' de '+brl(entry.amount)+' salva');
+  const r = await sendPayload(payloadOf(entry,1));
+  entry.sync = r; saveFin(); renderFinance();
+  if(r==='queued') toast('Sem conexão: lançamento na fila para a planilha.');
+});
+$('#log').addEventListener('click', async ev=>{
+  const b = ev.target.closest('[data-del]'); if(!b) return;
+  const id = b.getAttribute('data-del');
+  const e = fin.log.find(x=>x.id===id); if(!e) return;
+  if(!confirm('Excluir "'+(e.desc||e.cat)+'"?')) return;
+  fin.log = fin.log.filter(x=>x.id!==id); saveFin();
+  if(e.sync==='queued'){ queue = queue.filter(p=>p.id!==id); saveQueue(); }
+  renderFinance();
+  if(e.sync==='sent'){ await sendPayload(payloadOf(e,-1)); toast('Excluído e estornado na planilha.'); }
+  else toast('Lançamento excluído.');
+});
+$('#btn-reset').addEventListener('click',()=>{
+  if(!confirm('Voltar aos valores iniciais locais e apagar os lançamentos do site? A planilha não é alterada.')) return;
+  fin = { base: clone(INITIAL), log: [] }; queue=[]; saveQueue(); saveFin(); renderFinance(); toast('Valores locais reiniciados.');
+});
+
+/* ---------- puxar da planilha ---------- */
+const ALIAS = { 'autocuidado':'Autocuidado / Cabelo','cabelo':'Autocuidado / Cabelo','autocuidado cabelo':'Autocuidado / Cabelo' };
+function matchItem(sec,label){
+  const n = norm(label);
+  const items = SECTIONS[sec].items;
+  for(const it of items){ if(norm(it)===n) return it; }
+  if(sec==='cartao' && n==='outros') return 'Outros Cartão';
+  if(sec==='variaveis' && ALIAS[n]) return ALIAS[n];
+  return null;
+}
+async function pullFromSheet(){
+  const url = sheetUrl();
+  if(!url){ openDlg(); return; }
+  if(!confirm('Substituir os valores locais pelos da planilha? A lista de lançamentos do site será limpa.')) return;
+  try{
+    const r = await fetch(url+(url.indexOf('?')>-1?'&':'?')+'action=totals');
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error||'erro');
+    const base = { entradas:{}, fixas:{}, variaveis:{}, cartao:{} };
+    Object.keys(SECTIONS).forEach(sec=>{
+      const src = (j.data && j.data[sec]) || {};
+      Object.keys(src).forEach(label=>{
+        const it = matchItem(sec,label); const v = Number(src[label]);
+        if(it && !isNaN(v)) base[sec][it] = (base[sec][it]||0)+v;
+      });
+    });
+    fin.base = base; fin.log = []; queue=[]; saveQueue(); saveFin(); renderFinance();
+    toast('Valores atualizados a partir da planilha.');
+  }catch(e){ toast('Não consegui ler a planilha. Confira a URL e a implantação.'); }
+}
+$('#btn-pull').addEventListener('click', pullFromSheet);
+
+/* ---------- diálogo de conexão ---------- */
+const dlg = $('#dlg');
+function openDlg(){
+  $('#d-url').value = sheetUrl(); $('#d-sheet').value = store.get('sheetFile','');
+  $('#d-msg').textContent = 'Cole a URL gerada em Implantar › Nova implantação › App da Web.';
+  if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
+}
+$('#btn-conectar').addEventListener('click', openDlg);
+$('#go-sheet').addEventListener('click', ev=>{
+  ev.preventDefault();
+  const f = store.get('sheetFile','');
+  if(f) window.open(f,'_blank','noopener'); else { toast('Cole o link da planilha em ⚙ Conectar Planilha.'); openDlg(); }
+});
+$('#d-save').addEventListener('click', ()=>{
+  const u = $('#d-url').value.trim(), f = $('#d-sheet').value.trim();
+  if(u && !/^https:\/\//i.test(u)){ $('#d-msg').textContent='A URL precisa começar com https://'; return; }
+  store.set('sheetUrl',u); store.set('sheetFile',f);
+  const localOnly = fin.log.filter(e=>e.sync==='local');
+  renderStatus();
+  if(u && localOnly.length && confirm('Enviar os '+localOnly.length+' lançamento(s) que estão só neste aparelho para a planilha?')){
+    localOnly.forEach(e=>{ e.sync='queued'; queue.push(payloadOf(e,1)); });
+    saveFin(); saveQueue(); flushQueue();
+  }
+  $('#d-msg').textContent = u ? 'Conexão salva neste navegador.' : 'Sem URL: o site funciona em modo local.';
+  renderFinance();
+});
+$('#d-test').addEventListener('click', async ()=>{
+  const u = $('#d-url').value.trim();
+  if(!u){ $('#d-msg').textContent='Cole a URL primeiro.'; return; }
+  $('#d-msg').textContent='Testando...';
+  try{
+    const r = await fetch(u+(u.indexOf('?')>-1?'&':'?')+'action=ping'); const j = await r.json();
+    $('#d-msg').textContent = j.ok ? 'Conexão OK com a planilha "'+(j.sheet||'')+'".' : 'O script respondeu, mas com erro: '+(j.error||'');
+  }catch(e){ $('#d-msg').textContent='Falhou. Confira se a implantação está com acesso "Qualquer pessoa" e se a URL termina em /exec.'; }
+});
+$('#d-clear').addEventListener('click', ()=>{
+  store.set('sheetUrl',''); queue=[]; saveQueue(); $('#d-url').value=''; $('#d-msg').textContent='Desconectado.'; renderFinance();
+});
+window.addEventListener('online', flushQueue);
+
+/* ---------- vision board ---------- */
+const PILAR_BG = { 'Viagem':'#B7C4B1','Casa':'#EBD5E0','Estudos':'#D4C749','Autocuidado':'#F5E6EE','Carreira':'#EFECE6','Outros':'#EBD5E0' };
+let vision = store.get('vision', null);
+if(!Array.isArray(vision)){
+  vision = [
+    { id:uid(), title:'Viagem Rio de Janeiro', pilar:'Viagem', img:'', goal:2500 },
+    { id:uid(), title:'Makeover & Boiserie na Edícula', pilar:'Casa', img:'', goal:4000 },
+    { id:uid(), title:'Conquistas UFABC', pilar:'Estudos', img:'', goal:0 },
+    { id:uid(), title:'Autocuidado & Coleção', pilar:'Autocuidado', img:'', goal:800 }
+  ];
+  store.set('vision', vision);
+}
+function renderVision(){
+  const saldo = totals().saldo;
+  const rots = ['-1.4deg','1.1deg','-0.6deg','1.6deg'];
+  $('#vboard').innerHTML = vision.map((v,i)=>{
+    const pct = v.goal>0 ? clamp(Math.round(saldo/v.goal*100),0,100) : null;
+    const img = v.img ? '<img src="'+esc(v.img)+'" alt="'+esc(v.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+    return '<article class="vcard" style="--rot:'+rots[i%4]+'">'
+      + '<div class="vimg '+(v.img?'':'halftone')+'" style="--bg:'+(PILAR_BG[v.pilar]||'#EBD5E0')+'">'+img+'<span class="ph">'+esc(v.pilar)+'</span></div>'
+      + '<div class="p-4"><p class="label" style="color:var(--pink)">'+esc(v.pilar)+'</p>'
+      + '<h3 class="serif text-xl mt-1 mb-3">'+esc(v.title)+'</h3>'
+      + (pct===null ? '<p class="text-xs" style="opacity:.55">Sem meta financeira</p>'
+        : '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'
+          +'<div class="flex justify-between text-xs mt-2"><span>'+pct+'%</span><span style="opacity:.7">Meta '+brl(v.goal)+'</span></div>')
+      + '<button class="x" style="position:absolute;top:6px;right:4px;color:var(--ink);background:rgba(255,255,255,.7);border-radius:50%;opacity:.8" type="button" data-vdel="'+v.id+'" aria-label="Remover card">×</button></div>'
+      + '</article>';
+  }).join('') || '<p class="text-sm" style="opacity:.6">Seu mural está vazio. Adicione o primeiro sonho.</p>';
+}
+$('#vform').addEventListener('submit', ev=>{
+  ev.preventDefault();
+  const goal = parseMoney($('#v-meta').value);
+  vision.unshift({ id:uid(), title:$('#v-title').value.trim(), pilar:$('#v-pilar').value, img:$('#v-img').value.trim(), goal: goal>0?goal:0 });
+  store.set('vision',vision); ev.target.reset(); renderFinance(); toast('Card adicionado ao mural.');
+});
+$('#vboard').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-vdel]'); if(!b) return;
+  if(!confirm('Remover este card do mural?')) return;
+  vision = vision.filter(v=>v.id!==b.getAttribute('data-vdel')); store.set('vision',vision); renderFinance();
+});
+
+/* ---------- deslocamento ---------- */
+const fuelState = store.get('fuel', { km:30, cons:7, gas:6.2 });
+$('#c-km').value = fuelState.km; $('#c-cons').value = fuelState.cons; $('#c-gas').value = num2(fuelState.gas);
+function fuelCalc(){
+  const km = parseMoney($('#c-km').value)||0, cons = parseMoney($('#c-cons').value)||0, gas = parseMoney($('#c-gas').value)||0;
+  const litros = cons>0 ? km/cons : 0;
+  return { km, cons, gas, litros, custo: litros*gas };
+}
+function renderFuel(){
+  const f = fuelCalc();
+  $('#c-litros').textContent = num2(f.litros)+' L';
+  $('#c-custo').textContent = brl(f.custo);
+  store.set('fuel',{ km:f.km, cons:f.cons||7, gas:f.gas });
+  // widget do hero: sempre a rota completa de 30 km
+  const full = (f.cons>0 ? 30/f.cons : 0)*f.gas;
+  $('#w-fuel').textContent = brl(full);
+  $$('[data-km]').forEach(b=>b.classList.toggle('on', Number(b.dataset.km)===f.km));
+}
+['#c-km','#c-cons','#c-gas'].forEach(s=>$(s).addEventListener('input',renderFuel));
+$$('[data-km]').forEach(b=>b.addEventListener('click',()=>{ $('#c-km').value=b.dataset.km; renderFuel(); }));
+$('#c-lancar').addEventListener('click',()=>{
+  const f = fuelCalc();
+  if(!(f.custo>0)){ toast('Preencha distância, consumo e preço da gasolina.'); return; }
+  $('#t-out').checked = true; fillCategorySelect('out','fixas|Transporte');
+  $('#f-valor').value = num2(f.custo);
+  $('#f-desc').value = 'Combustível '+(f.km===30?'RP ↔ UFABC':f.km===15?'(só ida)':'')+' ('+f.km+' km)';
+  $('#f-data').value = todayISO();
+  $('#lanc').scrollIntoView({behavior:'smooth',block:'center'});
+  toast('Lançamento preenchido: confira e salve.');
+});
+const bus = store.get('bus', null);
+if(bus!==null) $('#b-saldo').value = num2(bus);
+function busChange(sign){
+  const d = parseMoney($('#b-delta').value);
+  if(!(d>0)){ toast('Informe o valor.'); return; }
+  const cur = parseMoney($('#b-saldo').value)||0;
+  const n = Math.round((cur+sign*d)*100)/100;
+  $('#b-saldo').value = num2(n); store.set('bus',n); $('#b-delta').value='';
+}
+$('#b-mais').addEventListener('click',()=>busChange(1));
+$('#b-menos').addEventListener('click',()=>busChange(-1));
+$('#b-saldo').addEventListener('change',()=>{ const n=parseMoney($('#b-saldo').value); if(!isNaN(n)){ store.set('bus',n); $('#b-saldo').value=num2(n); } });
+
+/* ---------- hub acadêmico ---------- */
+const TAGS = { ufabc:{n:'UFABC (BC&T)',c:'#EBD5E0'}, sebrae:{n:'Sebrae / Supernova',c:'#B7C4B1'}, tiktok:{n:'TikTok',c:'#D4C749'} };
+let tasks = store.get('tasks', null);
+if(!Array.isArray(tasks)){
+  tasks = [
+    { id:uid(), text:'Revisar flashcards de Natureza da Informação', tag:'ufabc', done:false, due:'' },
+    { id:uid(), text:'Rascunhar a ideia do projeto para o Supernova', tag:'sebrae', done:false, due:'' },
+    { id:uid(), text:'Roteiro do vlog de estudo e rotina', tag:'tiktok', done:false, due:'' }
+  ];
+  store.set('tasks',tasks);
+}
+let tfilter = 'all';
+function renderTasks(){
+  const list = tasks.filter(t=>tfilter==='all'||t.tag===tfilter);
+  $('#tlist').innerHTML = list.map(t=>{
+    const tg = TAGS[t.tag]||TAGS.ufabc;
+    return '<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' data-tt="'+t.id+'" aria-label="Concluir tarefa">'
+      + '<div class="flex-1 min-w-0"><p class="t text-sm">'+esc(t.text)+'</p>'
+      + '<p class="mt-1"><span class="tag" style="background:'+tg.c+'">'+esc(tg.n)+'</span>'+(t.due?' <span class="text-xs" style="opacity:.6">até '+fmtDate(t.due)+'</span>':'')+'</p></div>'
+      + '<button class="x" style="color:var(--cream)" type="button" data-td="'+t.id+'" aria-label="Excluir tarefa">×</button></div>';
+  }).join('') || '<p class="text-sm py-4" style="opacity:.6">Nada por aqui. Adicione uma tarefa acima.</p>';
+  const open = tasks.filter(t=>!t.done).length;
+  $('#t-count').textContent = open+' pendente(s) • '+(tasks.length-open)+' concluída(s)';
+  $$('#t-filters .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===tfilter));
+}
+$('#tform').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  tasks.unshift({ id:uid(), text:$('#t-text').value.trim(), tag:$('#t-tag').value, done:false, due:$('#t-due').value });
+  store.set('tasks',tasks); $('#t-text').value=''; $('#t-due').value=''; renderTasks();
+});
+$('#tlist').addEventListener('click',ev=>{
+  const del = ev.target.closest('[data-td]');
+  if(del){ tasks = tasks.filter(t=>t.id!==del.dataset.td); store.set('tasks',tasks); renderTasks(); return; }
+  const cb = ev.target.closest('[data-tt]');
+  if(cb){ const t = tasks.find(x=>x.id===cb.dataset.tt); if(t){ t.done = cb.checked; store.set('tasks',tasks); renderTasks(); } }
+});
+$('#t-filters').addEventListener('click',ev=>{ const c=ev.target.closest('.chip'); if(!c) return; tfilter=c.dataset.f; renderTasks(); });
+
+/* ---------- edícula & pets ---------- */
+const GROUPS = { casa:'Edícula & casa', totoro:'Totoro', york:'York' };
+let home = store.get('home', null);
+if(!home || !Array.isArray(home.items)){
+  home = { day: todayISO(), items:[
+    { id:uid(), text:'Passear com o Totoro', group:'totoro', done:false, daily:true },
+    { id:uid(), text:'Água e ração do Totoro', group:'totoro', done:false, daily:true },
+    { id:uid(), text:'Água e ração do York', group:'york', done:false, daily:true },
+    { id:uid(), text:'Brincar e escovar o York', group:'york', done:false, daily:true },
+    { id:uid(), text:'Medir a parede da boiserie', group:'casa', done:false, daily:false },
+    { id:uid(), text:'Escolher a paleta de cores da edícula', group:'casa', done:false, daily:false },
+    { id:uid(), text:'Organizar a bancada da edícula', group:'casa', done:false, daily:false }
+  ]};
+}
+if(home.day !== todayISO()){ home.items.forEach(i=>{ if(i.daily) i.done=false; }); home.day = todayISO(); }
+store.set('home',home);
+function renderHome(){
+  $('#home-list').innerHTML = Object.keys(GROUPS).map(g=>{
+    const items = home.items.filter(i=>i.group===g);
+    if(!items.length) return '';
+    return '<p class="label mt-3 mb-1" style="opacity:.6">'+GROUPS[g]+'</p>' + items.map(i=>
+      '<div class="check '+(i.done?'done':'')+'"><input type="checkbox" id="h-'+i.id+'" '+(i.done?'checked':'')+' data-hc="'+i.id+'"><label for="h-'+i.id+'" class="flex-1"><span>'+esc(i.text)+'</span></label><button class="x" type="button" data-hd="'+i.id+'" aria-label="Excluir">×</button></div>'
+    ).join('');
+  }).join('');
+}
+function petStatus(g){
+  const items = home.items.filter(i=>i.group===g);
+  if(!items.length) return '—';
+  const d = items.filter(i=>i.done).length;
+  return d===items.length ? '✓ tudo certo' : d+'/'+items.length+' feitos';
+}
+$('#home-list').addEventListener('click',ev=>{
+  const del = ev.target.closest('[data-hd]');
+  if(del){ home.items = home.items.filter(i=>i.id!==del.dataset.hd); store.set('home',home); renderHome(); renderHero(); return; }
+  const cb = ev.target.closest('[data-hc]');
+  if(cb){ const it = home.items.find(i=>i.id===cb.dataset.hc); if(it){ it.done = cb.checked; store.set('home',home); renderHome(); renderHero(); } }
+});
+$('#hform').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const g = $('#h-group').value;
+  home.items.push({ id:uid(), text:$('#h-text').value.trim(), group:g, done:false, daily:g!=='casa' });
+  store.set('home',home); $('#h-text').value=''; renderHome(); renderHero();
+});
+
+/* ---------- cronograma capilar ---------- */
+const STAGES = [
+  { n:'Hidratação',   d:'Repõe a água dos fios' },
+  { n:'Nutrição',     d:'Devolve óleos e maciez' },
+  { n:'Reconstrução', d:'Repõe proteína (com moderação)' },
+  { n:'Acidificação', d:'Sela a cutícula e dá brilho' }
+];
+let hair = store.get('hair', { current:null, dates:{} });
+function renderHair(){
+  $('#hair').innerHTML = STAGES.map(s=>
+    '<button type="button" class="stage '+(hair.current===s.n?'on':'')+'" data-st="'+s.n+'" aria-pressed="'+(hair.current===s.n)+'"><div class="n">'+s.n+'</div><div class="d">'+s.d+'</div><div class="d" style="margin-top:6px">'+(hair.dates[s.n]?'Última: '+fmtDate(hair.dates[s.n]):'Ainda não marcada')+'</div></button>'
+  ).join('');
+  const idx = STAGES.findIndex(s=>s.n===hair.current);
+  $('#hair-next').textContent = STAGES[(idx+1)%STAGES.length].n;
+}
+$('#hair').addEventListener('click',ev=>{
+  const b = ev.target.closest('[data-st]'); if(!b) return;
+  hair.current = b.dataset.st; hair.dates[b.dataset.st] = todayISO();
+  store.set('hair',hair); renderHair(); renderHero(); toast(b.dataset.st+' marcada hoje.');
+});
+
+/* ---------- cardápio (sem ovos e sem peixes) ---------- */
+const MENU = {
+  cafe:[
+    'Iogurte com granola, banana e mel',
+    'Pão com queijo minas e peito de peru + suco de laranja',
+    'Tapioca com frango desfiado e queijo',
+    'Vitamina de banana com aveia e whey',
+    'Mingau de aveia com maçã e canela',
+    'Cuscuz com carne moída e suco de uva',
+    'Mamão com aveia e iogurte natural'
+  ],
+  almoco:[
+    'Frango grelhado, arroz, feijão e salada de cenoura',
+    'Carne moída com purê de batata e brócolis',
+    'Strogonoff de frango com arroz e salada verde',
+    'Bife acebolado, arroz, feijão e legumes salteados',
+    'Escondidinho de carne com purê de mandioquinha',
+    'Frango xadrez com arroz e abobrinha',
+    'Coxa de frango assada com batata-doce e couve'
+  ],
+  lanche:[
+    'Smoothie de frutas com whey',
+    'Sanduíche natural de frango desfiado',
+    'Iogurte com morango e granola',
+    'Banana com pasta de amendoim',
+    'Wrap de frango com cenoura ralada',
+    'Suco de laranja com maçã e mix de castanhas',
+    'Vitamina de abacate com leite'
+  ]
+};
+const MEAL_LABELS = { cafe:'Café da manhã', almoco:'Almoço', lanche:'Lanche' };
+let menuState = store.get('menu', { date:todayISO(), n:0 });
+if(menuState.date!==todayISO()){ menuState = { date:todayISO(), n:0 }; store.set('menu',menuState); }
+let supps = store.get('supps', { date:todayISO(), creatina:false, whey:false });
+if(supps.date!==todayISO()){ supps = { date:todayISO(), creatina:false, whey:false }; store.set('supps',supps); }
+function renderMenu(){
+  $('#menu').innerHTML = Object.keys(MENU).map(k=>{
+    const arr = MENU[k];
+    const i = (hash(menuState.date+k)+menuState.n)%arr.length;
+    return '<div class="meal"><p class="label muted mb-1">'+MEAL_LABELS[k]+'</p><p class="serif text-lg leading-snug">'+esc(arr[i])+'</p></div>';
+  }).join('');
+  $('#supps').innerHTML =
+    '<label class="flex items-center gap-2"><input type="checkbox" data-sp="creatina" '+(supps.creatina?'checked':'')+' style="accent-color:var(--wine);width:18px;height:18px"> Creatina</label>'
+   +'<label class="flex items-center gap-2"><input type="checkbox" data-sp="whey" '+(supps.whey?'checked':'')+' style="accent-color:var(--wine);width:18px;height:18px"> Whey</label>';
+}
+$('#menu-swap').addEventListener('click',()=>{ menuState.n++; store.set('menu',menuState); renderMenu(); });
+$('#supps').addEventListener('change',ev=>{ const c=ev.target.closest('[data-sp]'); if(!c) return; supps[c.dataset.sp]=c.checked; store.set('supps',supps); });
+
+/* ---------- hero ---------- */
+function renderHero(){
+  renderMetrics();
+  $('#w-totoro').textContent = petStatus('totoro');
+  $('#w-york').textContent = petStatus('york');
+  $('#w-hair').textContent = hair.current || 'Defina a etapa';
+}
+$('#hero-date').textContent = new Date().toLocaleDateString('pt-BR',{ weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+/* ---------- inicialização ---------- */
+$('#f-data').value = todayISO();
+fillCategorySelect('out');
+renderFuel(); renderTasks(); renderHome(); renderHair(); renderMenu();
+renderFinance();
+flushQueue();
+})();
+</script>
+</body>
+</html>
